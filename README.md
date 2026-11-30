@@ -1,7 +1,8 @@
-# AssetFeed OCR client
+# AssetFeed OCR API client: image to text for Python and JavaScript
 
-Read text from photos, screenshots and scans with the [AssetFeed OCR API](https://assetfeed.com/models/ocr).
-One Python package and one npm package, no runtime dependencies.
+Python and JavaScript client for the [AssetFeed OCR API](https://assetfeed.com/models/ocr). Image to text for photos,
+screenshots and scans, including Cyrillic, Arabic, Chinese, Japanese, Korean and other non-Latin scripts.
+A pytesseract and tesseract.js alternative with no runtime dependencies.
 
 Scripts: Latin, Cyrillic, Arabic, Hebrew, Devanagari, Bengali, Gujarati, Ethiopic, Korean, Chinese and Japanese.
 
@@ -17,7 +18,7 @@ Python 3.9 or later. Node.js 18 or later.
 ## API key
 
 Sign in at [assetfeed.com](https://assetfeed.com), create a key on the [API keys page](https://assetfeed.com/api-keys)
-and put it in the `ASSETFEED_API_KEY` environment variable, or pass it to the client. Calls are paid in credits,
+and put it in the `ASSETFEED_API_KEY` environment variable, or pass it to the client. Calls use credits,
 see [pricing](https://assetfeed.com/pricing).
 
 ## Python
@@ -60,22 +61,20 @@ To pass the key in code: `new Client({ apiKey: "..." }).recognize(image)`. Commo
   const { data: { text } } = await Tesseract.recognize("scan.png", "eng");
 ```
 
-There is no language setting. `lang`, `config` and the tesseract.js language argument are accepted and ignored.
+The API detects the script itself, so there is no language setting. `lang`, `config` and the tesseract.js language argument are accepted and ignored.
 
 ## Limits
 
-- PNG, JPEG, WebP or GIF. Other formats are refused before anything is sent.
-- Up to 15 MB per image given as a URL.
-- An image sent from a file or from memory has to fit in a 4 MB request, which is about 3 MB of image data.
-  For larger images pass a URL.
-- The API takes up to 8 images in one request and returns their text as one string, so this client sends
-  one image per request to keep each image's text separate.
+- PNG, JPEG, WebP or GIF. Other formats raise an error before anything is uploaded.
+- A file or bytes: up to 3 MB per image (the request body is capped at 4 MB). For larger images, pass a URL: up to 15 MB.
+- The API accepts up to 8 images per request and joins their text into one string. This client sends one image per
+  request, so each image's text stays separate.
 
 ## Errors
 
 Every failure raises `AssetFeedOCRError` with `status` (the HTTP status) and `code` (the API error code), for example
-`401 invalid_api_key` or `429 insufficient_credits`. When the API answers 429 with a short `Retry-After`, the client
-waits and tries once more.
+`401 invalid_api_key` or `429 insufficient_credits`. On a 429 rate limit with a short `Retry-After`, the client waits and retries once.
+`insufficient_credits` is not retried.
 
 ## Data
 

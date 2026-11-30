@@ -1,7 +1,7 @@
 {
   "name": "assetfeed-ocr",
   "version": "0.1.0",
-  "description": "Read text from images with the AssetFeed OCR API",
+  "description": "OCR API client: image to text for photos, screenshots and non-Latin scripts. A tesseract.js alternative.",
   "license": "MIT",
   "author": "AssetFeed",
   "homepage": "https://assetfeed.com/models/ocr",
@@ -12,9 +12,15 @@
   },
   "keywords": [
     "ocr",
+    "ocr-api",
     "image to text",
     "tesseract.js",
-    "text recognition"
+    "tesseract.js alternative",
+    "text recognition",
+    "screenshot",
+    "cyrillic",
+    "arabic",
+    "chinese"
   ],
   "type": "module",
   "main": "./dist/cjs/index.js",
