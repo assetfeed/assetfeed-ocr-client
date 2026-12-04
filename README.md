@@ -1,6 +1,6 @@
 # AssetFeed OCR API client: image to text for Python and JavaScript
 
-Python and JavaScript client for the [AssetFeed OCR API](https://assetfeed.com/models/ocr). Image to text for photos,
+Python and JavaScript client for the [AssetFeed OCR API](https://assetfeed.com/models/ocr?utm_source=assetfeed-ocr-client&utm_medium=readme). Image to text for photos,
 screenshots and scans, including Cyrillic, Arabic, Chinese, Japanese, Korean and other non-Latin scripts.
 A pytesseract and tesseract.js alternative with no runtime dependencies.
 
@@ -17,9 +17,9 @@ Python 3.9 or later. Node.js 18 or later.
 
 ## API key
 
-Sign in at [assetfeed.com](https://assetfeed.com), create a key on the [API keys page](https://assetfeed.com/api-keys)
+Sign in at [assetfeed.com](https://assetfeed.com?utm_source=assetfeed-ocr-client&utm_medium=readme), create a key on the [API keys page](https://assetfeed.com/api-keys?utm_source=assetfeed-ocr-client&utm_medium=readme)
 and put it in the `ASSETFEED_API_KEY` environment variable, or pass it to the client. Calls use credits,
-see [pricing](https://assetfeed.com/pricing).
+see [pricing](https://assetfeed.com/pricing?utm_source=assetfeed-ocr-client&utm_medium=readme).
 
 ## Python
 
@@ -78,7 +78,7 @@ Every failure raises `AssetFeedOCRError` with `status` (the HTTP status) and `co
 
 ## Data
 
-How we handle the images you send: [inference data policy](https://assetfeed.com/inference-data-policy).
+How we handle the images you send: [inference data policy](https://assetfeed.com/inference-data-policy?utm_source=assetfeed-ocr-client&utm_medium=readme).
 
 ## Development
 
